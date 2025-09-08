@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DemoApp — Timer Quiz</title>
+    <title>DemoApp — Leaderboard</title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -15,8 +15,8 @@
             flex-direction: column;
             align-items: center;
         }
-        .stopwatch {
-            font-size: 3em; /* Increased font size for the stopwatch */
+        .trophy {
+            font-size: 3em; /* Increased font size for the trophy */
             text-align: center;
             margin-bottom: 10px;
         }
@@ -25,33 +25,38 @@
             font-size: 2.5em;
             margin: 0;
         }
-        p {
-            font-size: 1.5em;
-            text-align: center;
+        ol {
             background: #fff;
             border-radius: 8px;
-            padding: 20px;
             box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            list-style-type: none;
+            width: 300px;
         }
-        #countdown {
-            font-weight: bold;
-            color: #ff6f61; /* Highlight countdown number */
+        li {
+            padding: 10px;
+            border-bottom: 1px solid #e0e0e0;
+            font-size: 1.2em;
+        }
+        li:last-child {
+            border-bottom: none;
+        }
+        p {
+            margin-top: 20px;
+            font-size: 1em;
+            color: #666;
+            text-align: center;
         }
     </style>
 </head>
 <body>
-    <div class="stopwatch">⏱️</div>
-    <h1>Timer Active</h1>
-    <p>Next question in <span id="countdown">10</span> seconds!</p>
-    <script>
-        let timeLeft = 10;
-        const timer = setInterval(() => {
-            document.getElementById('countdown').textContent = --timeLeft;
-            if (timeLeft <= 0) {
-                clearInterval(timer);
-                alert("Time's up!"); // Alert when time is up
-            }
-        }, 1000);
-    </script>
+    <div class="trophy">🏆</div>
+    <h1>Top Players</h1>
+    <ol>
+        <li>Alex — 9500 pts</li>
+        <li>Jamie — 8700 pts</li>
+        <li>Taylor — 8200 pts</li>
+    </ol>
+    <p>This is a mock leaderboard. Real one would use a database!</p>
 </body>
 </html>
